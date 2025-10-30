@@ -163,7 +163,7 @@
     </div>
     <p class="copy">© 2025 DevWork. Todos os direitos reservados.</p>
   </footer>
-  <!-- ===== MODAL DE RESERVA UNIVERSAL ===== -->
+
 <div id="reservaModal" style="display:none;">
   <div class="modal-overlay"></div>
   <div class="modal-content">
@@ -172,7 +172,7 @@
       <div class="logo-circle">R</div>
       <h2>Formulário de Reserva</h2>
       <p>Preencha seus dados para realizar a reserva.</p>
-      <form id="formReserva" action="reserva.php" method="POST">
+      <form id="formReserva" action="/reserva" method="POST">
         <label for="nome">Nome completo</label>
         <input type="text" id="nome" name="nome" required>
 
@@ -200,7 +200,6 @@
   </div>
 </div>
 
-<!-- ===== CSS PARA MODAL ===== -->
 <style>
 #reservaModal {
   position: fixed;
@@ -246,7 +245,6 @@
 }
 </style>
 
-<!-- ===== JS UNIVERSAL PARA TODOS OS BOTÕES .btn-reservar ===== -->
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('reservaModal');
@@ -257,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   btns.forEach(btn => {
     btn.addEventListener('click', e => {
-      e.preventDefault(); // impede redirecionamento, se o botão for <a>
+      e.preventDefault(); 
       modal.style.display = 'flex';
       setTimeout(() => modal.classList.add('show'), 10);
     });
@@ -282,36 +280,32 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script>
-// Espera o DOM carregar antes de rodar o código
+
 document.addEventListener("DOMContentLoaded", () => {
 
-  // Garante que o modal existe antes de manipular
   const modal = document.getElementById('modalReserva');
   const botaoFechar = document.querySelector('.fechar-modal');
   const formReserva = document.getElementById('formReserva');
 
-  // === 1. ABRIR O MODAL ===
   document.querySelectorAll('.btn-reservar').forEach(botao => {
     botao.addEventListener('click', () => {
       if (modal) modal.style.display = 'flex';
     });
   });
 
-  // === 2. FECHAR O MODAL ===
   if (botaoFechar) {
     botaoFechar.addEventListener('click', () => {
       modal.style.display = 'none';
     });
   }
 
-  // === 3. ENVIAR FORMULÁRIO ===
   if (formReserva) {
     formReserva.addEventListener('submit', async e => {
       e.preventDefault();
       const dados = new FormData(e.target);
 
       try {
-        const resposta = await fetch('reserva.php', {
+        const resposta = await fetch('/reserva', {
           method: 'POST',
           body: dados
         });
